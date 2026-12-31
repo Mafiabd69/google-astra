@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Google Project Astra guide · @mafiabd69 — official trusted-tester waitlist and Gemini links." />
+    <link rel="icon" href="data:," />
+    <title>Google Astra</title>
+    <style>
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background: #0a0a0b;
+        color: #f4f4f5;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.5;
+        padding: 28px 16px calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+      }
+      .card {
+        width: 100%;
+        max-width: 520px;
+        background: #141416;
+        border: 1px solid #26262a;
+        border-radius: 24px;
+        padding: 36px 28px 28px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+      .emojis {
+        text-align: center;
+        font-size: 44px;
+        line-height: 1.15;
+        letter-spacing: 6px;
+        margin: 0 0 10px;
+      }
+      h1 {
+        text-align: center;
+        font-size: clamp(26px, 6.5vw, 34px);
+        line-height: 1.15;
+        margin: 0 0 8px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .subtitle {
+        text-align: center;
+        color: #a1a1aa;
+        font-size: 15px;
+        margin: 0 0 16px;
+      }
+      .about {
+        text-align: center;
+        color: #c9c9cf;
+        font-size: 15px;
+        margin: 0 auto 26px;
+        max-width: 44ch;
+      }
+      .subtitle a { color: #f472b6; text-decoration: none; font-weight: 600; padding: 4px 0; }
+      .subtitle a:hover { text-decoration: underline; }
+
+      .step { padding: 22px 0; border-top: 1px solid #26262a; }
+      .step:first-of-type { border-top: 0; padding-top: 4px; }
+      .step-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+      .step-num {
+        flex: 0 0 auto;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #db2777;
+        color: #fff;
+        font-weight: 700;
+        font-size: 15px;
+        display: grid;
+        place-items: center;
+      }
+      .step.locked .step-num { background: #3f3f46; color: #d4d4d8; }
+      .step.done .step-num { background: #16a34a; }
+      h2 { font-size: 19px; margin: 0; font-weight: 700; }
+      .step p { color: #c9c9cf; font-size: 15px; margin: 0 0 16px 42px; }
+      .step .body { margin-left: 42px; }
+      .step.locked .body, .step.locked p { opacity: 0.45; }
+
+      label.field-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #a1a1aa;
+        margin-bottom: 8px;
+      }
+      input[type="url"] {
+        width: 100%;
+        min-height: 52px;
+        padding: 13px 14px;
+        font-size: 16px;
+        color: #f4f4f5;
+        background: #0a0a0b;
+        border: 1px solid #3f3f46;
+        border-radius: 12px;
+        outline: none;
+      }
+      input[type="url"]::placeholder { color: #63636b; }
+      input[type="url"]:focus { border-color: #db2777; box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.25); }
+      input[type="url"].invalid { border-color: #ef4444; }
+      input[type="url"].valid { border-color: #16a34a; }
+
+      .msg { font-size: 14px; margin: 10px 0 0; min-height: 0; }
+      .msg.error { color: #f87171; }
+      .msg.ok { color: #4ade80; }
+
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 52px;
+        padding: 13px 18px;
+        margin-top: 12px;
+        border: 0;
+        border-radius: 12px;
+        background: #db2777;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 700;
+        font-family: inherit;
+        text-decoration: none;
+        cursor: pointer;
+        text-align: center;
+        transition: background 0.15s ease, opacity 0.15s ease;
+      }
+      .btn:hover:not(:disabled):not(.is-done) { background: #be185d; }
+      .btn:disabled { background: #3f3f46; color: #a1a1aa; cursor: not-allowed; }
+      .btn.is-done { background: #14532d; color: #bbf7d0; }
+      .btn.is-done:hover { background: #166534; }
+      .btn .check { font-weight: 800; }
+      .btn:focus-visible, a:focus-visible {
+        outline: 3px solid rgba(244, 114, 182, 0.7);
+        outline-offset: 2px;
+      }
+      .hint { font-size: 13px; color: #8b8b93; margin: 12px 0 0; text-align: center; }
+
+      .tool-link {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        min-height: 64px;
+        padding: 14px 16px;
+        margin-top: 12px;
+        border-radius: 14px;
+        background: #db2777;
+        color: #fff;
+        text-decoration: none;
+        transition: background 0.15s ease;
+      }
+      .tool-link:hover { background: #be185d; }
+      .tool-emoji { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+      .tool-text { flex: 1 1 auto; min-width: 0; }
+      .tool-name { display: block; font-size: 17px; font-weight: 700; }
+      .tool-desc { display: block; font-size: 13px; color: #fbcfe8; }
+      .tool-arrow { flex: 0 0 auto; font-size: 18px; font-weight: 700; }
+
+      [hidden] { display: none !important; }
+
+      footer {
+        border-top: 1px solid #26262a;
+        margin-top: 6px;
+        padding-top: 20px;
+        color: #8b8b93;
+        font-size: 13px;
+        text-align: center;
+      }
+      footer p { margin: 0 0 8px; }
+      footer p:last-child { margin-bottom: 0; }
+
+      @media (max-width: 480px) {
+        body { padding: 16px 12px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .card { padding: 28px 20px 24px; border-radius: 20px; }
+        .step p, .step .body { margin-left: 0; }
+        .step-head { margin-bottom: 10px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .btn, .tool-link { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <p class="emojis" aria-hidden="true">✨ 👁️</p>
+      <h1>Google Astra</h1>
+      <p class="subtitle">Project Astra guide · <a href="https://x.com/mafiabd69" target="_blank" rel="noopener noreferrer">@mafiabd69</a></p>
+      <p class="about">
+        Project Astra is Google DeepMind&rsquo;s research prototype for a universal
+        AI assistant that can see, hear, talk and remember. It is not a public app
+        yet &mdash; access is limited to trusted testers, and its capabilities are
+        being brought into Gemini Live.
+      </p>
+
+      <!-- Step 1 -->
+      <section class="step" id="step1" aria-labelledby="step1-title">
+        <div class="step-head">
+          <span class="step-num" id="step1-num">1</span>
+          <h2 id="step1-title">Paste Post Link</h2>
+        </div>
+        <p>Copy any post link from <strong>@mafiabd69</strong> on X and paste it here.</p>
+        <div class="body">
+          <label class="field-label" for="post-link">Post link</label>
+          <input
+            type="url"
+            id="post-link"
+            placeholder="https://x.com/mafiabd69/status/…"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            inputmode="url"
+            aria-describedby="post-link-msg"
+          />
+          <p class="msg" id="post-link-msg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- Step 2 -->
+      <section class="step locked" id="step2" aria-labelledby="step2-title">
+        <div class="step-head">
+          <span class="step-num" id="step2-num">2</span>
+          <h2 id="step2-title">Engage</h2>
+        </div>
+        <p>Follow, like &amp; repost the post on X, then come back here.</p>
+        <div class="body">
+          <div id="engage-buttons"></div>
+          <button type="button" class="btn" id="continue-btn" disabled>Continue</button>
+          <p class="hint" id="engage-hint">Paste a valid post link above to unlock this step.</p>
+        </div>
+      </section>
+
+      <!-- Step 3 -->
+      <section class="step locked" id="step3" aria-labelledby="step3-title" hidden>
+        <div class="step-head">
+          <span class="step-num">✓</span>
+          <h2 id="step3-title">Unlocked</h2>
+        </div>
+        <p>
+          Join the official Project Astra trusted-tester waitlist, and try the
+          Astra-style camera and voice features already reaching Gemini Live.
+          Joining the waitlist does not guarantee access.
+        </p>
+        <div class="body" id="tool-links"></div>
+      </section>
+
+      <footer>
+        <p>Not affiliated with Google or Google DeepMind.</p>
+        <p>
+          Project Astra is a research prototype for a limited number of trusted
+          testers &mdash; there is no public download. Always use official Google
+          websites, and never enter your password on third-party sites.
+        </p>
+      </footer>
+    </main>
+
+    <script>
+      /* ============================================================
+         EDIT HERE — change these two lists and the page updates.
+         ============================================================ */
+
+      // X handles visitors must follow (without the @).
+      var FOLLOW_HANDLES = ["mafiabd69"];
+
+      // The links revealed in the Unlocked step.
+      var TOOLS = [
+        {
+          name: "Project Astra Waitlist",
+          desc: "Official trusted-tester waitlist — Google",
+          url: "https://docs.google.com/forms/d/e/1FAIpQLScCrFFCFcZ9q_0Ti_a-qkh56W26lysgcArpNiaDDQ8DngG9eg/viewform",
+          emoji: "✨"
+        },
+        {
+          name: "Gemini",
+          desc: "Try Gemini Live — gemini.google.com",
+          url: "https://gemini.google.com",
+          emoji: "💬"
+        }
+      ];
+
+      /* ============================================================
+         Page logic — no need to edit below this line.
+         ============================================================ */
+
+      var postInput = document.getElementById("post-link");
+      var postMsg = document.getElementById("post-link-msg");
+      var step1 = document.getElementById("step1");
+      var step2 = document.getElementById("step2");
+      var step3 = document.getElementById("step3");
+      var step1Num = document.getElementById("step1-num");
+      var step2Num = document.getElementById("step2-num");
+      var engageWrap = document.getElementById("engage-buttons");
+      var engageHint = document.getElementById("engage-hint");
+      var continueBtn = document.getElementById("continue-btn");
+      var toolWrap = document.getElementById("tool-links");
+
+      var postId = null;      // numeric ID from the pasted link
+      var clicked = {};       // which engage buttons have been clicked
+
+      // Build the engage buttons: one Follow per handle, then Like + Repost.
+      var actions = FOLLOW_HANDLES.map(function (handle) {
+        return {
+          id: "follow-" + handle,
+          label: "Follow @" + handle,
+          url: function () {
+            return "https://x.com/intent/follow?screen_name=" + encodeURIComponent(handle);
+          }
+        };
+      }).concat([
+        {
+          id: "like",
+          label: "Like the post",
+          url: function () {
+            return "https://x.com/intent/like?tweet_id=" + postId;
+          }
+        },
+        {
+          id: "repost",
+          label: "Repost the post",
+          url: function () {
+            return "https://x.com/intent/retweet?tweet_id=" + postId;
+          }
+        }
+      ]);
+
+      var actionButtons = actions.map(function (action) {
+        var a = document.createElement("a");
+        a.className = "btn";
+        a.href = "#";
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = action.label;
+        a.setAttribute("aria-disabled", "true");
+        a.addEventListener("click", function (event) {
+          if (!postId) {
+            event.preventDefault();
+            postInput.focus();
+            return;
+          }
+          a.href = action.url();
+          clicked[action.id] = true;
+          a.classList.add("is-done");
+          a.innerHTML = '<span class="check" aria-hidden="true">✓</span> ' + action.label;
+          updateContinue();
+        });
+        engageWrap.appendChild(a);
+        return a;
+      });
+
+      // Build the unlocked tool links.
+      TOOLS.forEach(function (tool) {
+        var a = document.createElement("a");
+        a.className = "tool-link";
+        a.href = tool.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+
+        var emoji = document.createElement("span");
+        emoji.className = "tool-emoji";
+        emoji.setAttribute("aria-hidden", "true");
+        emoji.textContent = tool.emoji;
+
+        var text = document.createElement("span");
+        text.className = "tool-text";
+        var name = document.createElement("span");
+        name.className = "tool-name";
+        name.textContent = tool.name;
+        var desc = document.createElement("span");
+        desc.className = "tool-desc";
+        desc.textContent = tool.desc;
+        text.appendChild(name);
+        text.appendChild(desc);
+
+        var arrow = document.createElement("span");
+        arrow.className = "tool-arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "↗";
+
+        a.appendChild(emoji);
+        a.appendChild(text);
+        a.appendChild(arrow);
+        toolWrap.appendChild(a);
+      });
+
+      // Accept only x.com / twitter.com links like /mafiabd69/status/NUMBER
+      // for one of the handles in FOLLOW_HANDLES.
+      function parsePostLink(value) {
+        var trimmed = value.trim();
+        if (!trimmed) return { state: "empty" };
+
+        var url;
+        try {
+          url = new URL(trimmed);
+        } catch (e) {
+          return { state: "invalid" };
+        }
+
+        var host = url.hostname.toLowerCase().replace(/^(www\.|mobile\.)/, "");
+        if (host !== "x.com" && host !== "twitter.com") return { state: "invalid" };
+
+        var parts = url.pathname.split("/").filter(Boolean);
+        if (parts.length !== 3 || parts[1].toLowerCase() !== "status") {
+          return { state: "invalid" };
+        }
+
+        var handleOk = FOLLOW_HANDLES.some(function (handle) {
+          return handle.toLowerCase() === parts[0].toLowerCase();
+        });
+        if (!handleOk) return { state: "wrong-handle" };
+        if (!/^\d+$/.test(parts[2])) return { state: "invalid" };
+
+        return { state: "valid", id: parts[2] };
+      }
+
+      function resetEngage() {
+        clicked = {};
+        actions.forEach(function (action, i) {
+          actionButtons[i].classList.remove("is-done");
+          actionButtons[i].textContent = action.label;
+        });
+        step2.classList.remove("done");
+        step2Num.textContent = "2";
+        step3.hidden = true;
+        step3.classList.add("locked");
+        updateContinue();
+      }
+
+      function updateContinue() {
+        var allClicked = actions.every(function (action) { return clicked[action.id]; });
+        continueBtn.disabled = !(postId && allClicked);
+        if (!postId) {
+          engageHint.textContent = "Paste a valid post link above to unlock this step.";
+        } else if (!allClicked) {
+          var remaining = actions.filter(function (a) { return !clicked[a.id]; }).length;
+          engageHint.textContent =
+            remaining === 1
+              ? "One more to go — then Continue unlocks."
+              : remaining + " more to go — then Continue unlocks.";
+        } else {
+          engageHint.textContent = "All done — tap Continue.";
+        }
+      }
+
+      postInput.addEventListener("input", function () {
+        var result = parsePostLink(postInput.value);
+        var previousId = postId;
+
+        if (result.state === "valid") {
+          postId = result.id;
+          postInput.classList.remove("invalid");
+          postInput.classList.add("valid");
+          postMsg.className = "msg ok";
+          postMsg.textContent = "✓ Post link accepted. Now complete Step 2.";
+          step1.classList.add("done");
+          step1Num.textContent = "✓";
+          step2.classList.remove("locked");
+          actionButtons.forEach(function (a) { a.removeAttribute("aria-disabled"); });
+          if (previousId !== postId) resetEngage();
+        } else {
+          postId = null;
+          postInput.classList.remove("valid");
+          step1.classList.remove("done");
+          step1Num.textContent = "1";
+          step2.classList.add("locked");
+          actionButtons.forEach(function (a) { a.setAttribute("aria-disabled", "true"); });
+          if (result.state === "empty") {
+            postInput.classList.remove("invalid");
+            postMsg.className = "msg";
+            postMsg.textContent = "";
+          } else if (result.state === "wrong-handle") {
+            postInput.classList.add("invalid");
+            postMsg.className = "msg error";
+            postMsg.textContent =
+              "That post is not from @" + FOLLOW_HANDLES.join(" or @") +
+              ". Paste a link to one of their posts, like https://x.com/" +
+              FOLLOW_HANDLES[0] + "/status/1234567890";
+          } else {
+            postInput.classList.add("invalid");
+            postMsg.className = "msg error";
+            postMsg.textContent =
+              "That link doesn't look right. Paste an X post link like https://x.com/" +
+              FOLLOW_HANDLES[0] + "/status/1234567890";
+          }
+          if (previousId !== null) resetEngage();
+        }
+        updateContinue();
+      });
+
+      continueBtn.addEventListener("click", function () {
+        if (continueBtn.disabled) return;
+        step2.classList.add("done");
+        step2Num.textContent = "✓";
+        step3.hidden = false;
+        step3.classList.remove("locked");
+        step3.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      updateContinue();
+    </script>
+  </body>
+</html>
